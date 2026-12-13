@@ -126,8 +126,8 @@
         }
 
         /* =========================================================
-           HERO VOGUE / HARPER'S BAZAAR — ENCUADRE PERFECTO (42% 24%)
-           DOS PUNTOS SUTILES EN CADA IRIS SIN TOCAR EL PUENTE DE LA NARIZ
+           HERO VOGUE / HARPER'S BAZAAR — ENCUADRE INTACTO (42% 24%)
+           DESTELLO VERDE ESMERALDA CON BLEND-MODE HUE (CERO NARANJA EN PIEL)
         ========================================================== */
         .hero-vogue {
             position: relative;
@@ -161,42 +161,43 @@
             object-fit: cover;
             object-position: 42% 24%;
             transform: scale(1.02);
-            filter: grayscale(100%) contrast(114%) brightness(93%);
+            filter: grayscale(100%) contrast(115%) brightness(93%);
             transition:
                 transform 2.2s cubic-bezier(0.16, 1, 0.3, 1),
                 filter 1.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* Dos círculos pequeños y ultra suaves solo sobre cada iris, dejando el puente de la nariz 100% en blanco y negro */
-        .gaze-banner-wrap img.gaze-eyes-color {
+        /* Dos micro-destellos de tono verde oliva/esmeralda usando mix-blend-mode: color
+           Al usar blend-mode color con baja opacidad sobre la base B&N, aporta el matiz verde puro
+           al iris sin teñir la piel ni crear manchas naranjas */
+        .iris-glow {
             position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: 42% 24%;
-            transform: scale(1.02);
-            filter: saturate(92%) contrast(105%) brightness(96%);
-            opacity: 0.58;
-            -webkit-mask-image:
-                radial-gradient(circle 42px at 41.2% 52%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%),
-                radial-gradient(circle 42px at 56.5% 51%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%);
-            mask-image:
-                radial-gradient(circle 42px at 41.2% 52%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%),
-                radial-gradient(circle 42px at 56.5% 51%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%);
-            transition:
-                transform 2.2s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 1.5s ease;
+            width: 34px;
+            height: 22px;
+            border-radius: 50%;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(94, 138, 102, 0.52) 0%, rgba(78, 118, 86, 0.22) 55%, rgba(0, 0, 0, 0) 100%);
+            mix-blend-mode: color;
+            filter: blur(2px);
+            transform: translate(-50%, -50%) scale(1.02);
+            transition: transform 2.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.4s ease;
+        }
+        .iris-left {
+            left: 38.6%;
+            top: 52.8%;
+        }
+        .iris-right {
+            left: 55.6%;
+            top: 51.4%;
         }
 
         .gaze-banner-wrap:hover img.gaze-bw {
             transform: scale(1.06);
-            filter: grayscale(45%) contrast(108%) brightness(97%);
+            filter: grayscale(40%) contrast(108%) brightness(97%);
         }
-
-        .gaze-banner-wrap:hover img.gaze-eyes-color {
-            transform: scale(1.06);
-            opacity: 0.85;
+        .gaze-banner-wrap:hover .iris-glow {
+            transform: translate(-50%, -50%) scale(1.08);
+            opacity: 0.95;
         }
 
         .gaze-vignette {
@@ -700,7 +701,8 @@
         <div class="gaze-banner-wrap lightbox-trigger" data-lightbox-src="1 C_resultado.webp" data-lightbox-caption="Joana Mendoza — Editorial Cover Portrait">
             <span class="gaze-hint">Click to reveal full portrait in color</span>
             <img class="gaze-bw" src="1 C_resultado.webp" alt="Joana Mendoza Gaze Editorial">
-            <img class="gaze-eyes-color" src="1 C_resultado.webp" alt="" aria-hidden="true">
+            <div class="iris-glow iris-left" aria-hidden="true"></div>
+            <div class="iris-glow iris-right" aria-hidden="true"></div>
             <div class="gaze-vignette"></div>
         </div>
 
