@@ -30,12 +30,10 @@
         a { color: inherit; text-decoration: none; }
         button { font-family: inherit; background: none; border: none; color: inherit; cursor: pointer; }
 
-        /* Scrollbar */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: var(--bg-main); }
         ::-webkit-scrollbar-thumb { background: var(--accent); }
 
-        /* Layout Container */
         .container {
             max-width: 1400px;
             margin: 0 auto;
@@ -43,7 +41,6 @@
         }
         @media (min-width: 768px) { .container { padding: 0 56px; } }
 
-        /* Header */
         header {
             position: fixed;
             top: 0; left: 0; right: 0;
@@ -106,7 +103,6 @@
         .mobile-btn { display: block; padding: 6px; }
         @media (min-width: 768px) { .mobile-btn { display: none; } }
 
-        /* Mobile Menu */
         #mobile-menu {
             position: fixed;
             inset: 0;
@@ -129,7 +125,6 @@
             font-weight: 300;
         }
 
-        /* Hero Section */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -194,7 +189,6 @@
         }
         .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-        /* Image Frame & B&W Effect */
         .fashion-img-wrap {
             overflow: hidden;
             cursor: pointer;
@@ -219,7 +213,6 @@
         }
         .fashion-img-wrap:hover img { transform: scale(1.03); }
 
-        /* Sections */
         section.section-pad {
             padding: 96px 0;
             border-bottom: 1px solid var(--hairline);
@@ -252,7 +245,6 @@
             margin-top: 10px;
         }
 
-        /* Filters */
         .filter-bar {
             display: flex;
             flex-wrap: wrap;
@@ -263,7 +255,6 @@
             color: var(--text-muted);
         }
 
-        /* Gallery Grid */
         .gallery-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -283,7 +274,6 @@
         }
         .card-meta span.gold { color: var(--accent); }
 
-        /* Comp Card */
         .bg-soft { background-color: rgba(17, 17, 17, 0.55); }
         .comp-grid {
             display: grid;
@@ -336,7 +326,6 @@
             color: var(--text-muted);
         }
 
-        /* Career / Experience */
         .two-col {
             display: grid;
             grid-template-columns: 1fr;
@@ -367,7 +356,6 @@
         .market-card h4 { font-family: var(--font-serif); font-size: 26px; font-weight: 300; margin: 10px 0; }
         .market-card p { font-size: 13px; color: var(--text-muted); }
 
-        /* Booking */
         .agency-item {
             border-bottom: 1px solid var(--hairline);
             padding-bottom: 24px;
@@ -431,7 +419,6 @@
             font-size: 12px;
         }
 
-        /* Footer */
         footer {
             padding: 48px 0;
             font-size: 12px;
@@ -454,7 +441,6 @@
         }
         .footer-links a:hover { color: var(--accent); }
 
-        /* Lightbox with slow fade to color */
         #lightbox {
             position: fixed;
             inset: 0;
@@ -468,7 +454,8 @@
             padding: 24px;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            user-select: none;
         }
         #lightbox.open {
             opacity: 1;
@@ -476,27 +463,69 @@
         }
         #lightbox-close {
             position: absolute;
-            top: 28px;
-            right: 32px;
+            top: 24px;
+            right: 28px;
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.3em;
             color: var(--text-main);
+            z-index: 65;
+            padding: 8px 12px;
         }
         #lightbox-close:hover { color: var(--accent); }
+
+        #lightbox-counter {
+            position: absolute;
+            top: 28px;
+            left: 32px;
+            font-size: 11px;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 65;
+            width: 48px;
+            height: 48px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(8, 8, 8, 0.65);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.35s ease;
+        }
+        .lightbox-nav:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(17, 17, 17, 0.95);
+        }
+        #lightbox-prev { left: 16px; }
+        #lightbox-next { right: 16px; }
+        @media (min-width: 768px) {
+            .lightbox-nav { width: 56px; height: 56px; font-size: 22px; }
+            #lightbox-prev { left: 36px; }
+            #lightbox-next { right: 36px; }
+        }
+
         #lightbox-img {
-            max-height: 76vh;
-            max-width: 90vw;
+            max-height: 75vh;
+            max-width: 82vw;
             width: auto;
             object-fit: contain;
             border: 1px solid rgba(255, 255, 255, 0.15);
             filter: grayscale(100%);
-            transform: scale(0.84);
+            transform: scale(0.86);
             opacity: 0.25;
             transition:
                 filter 1.9s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 1.6s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 1.3s ease;
+                transform 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 1.2s ease;
         }
         #lightbox.open.color-reveal #lightbox-img {
             filter: grayscale(0%);
@@ -504,12 +533,13 @@
             opacity: 1;
         }
         #lightbox-caption {
-            margin-top: 20px;
+            margin-top: 18px;
             font-family: var(--font-serif);
             font-style: italic;
             font-size: 20px;
             color: var(--accent);
             text-align: center;
+            padding: 0 24px;
         }
 
         @media print {
@@ -583,7 +613,7 @@
                 </div>
             </div>
             <div>
-                <div class="fashion-img-wrap hero-img-box" onclick="openLightbox('A_resultado.webp', 'Joana Mendoza — Editorial Cover')">
+                <div class="fashion-img-wrap hero-img-box" data-lightbox-src="A_resultado.webp" data-lightbox-caption="Joana Mendoza — Editorial Cover">
                     <img src="A_resultado.webp" alt="Joana Mendoza Editorial">
                 </div>
             </div>
@@ -596,7 +626,7 @@
                 <div>
                     <span class="eyebrow" style="margin-bottom:10px;">Selected Archive 2024 — 2026</span>
                     <h2 class="section-title">Portfolio &amp; Editorial</h2>
-                    <p class="section-sub">Click on any photograph to enlarge and reveal its original color.</p>
+                    <p class="section-sub">Click on any photograph to enlarge, reveal its original color, and browse with arrows.</p>
                 </div>
                 <div class="filter-bar">
                     <button onclick="filterGallery('all', this)" class="editorial-link active-filter">All (16)</button>
@@ -608,22 +638,22 @@
             </div>
 
             <div id="gallery-grid" class="gallery-grid">
-                <article class="gallery-item" data-category="lookbook"><div class="fashion-img-wrap" onclick="openLightbox('B_resultado.webp', '01 / Lookbook — Private Collection')"><img src="B_resultado.webp" loading="lazy" alt="Joana Mendoza 01"></div><div class="card-meta"><span>01 / Lookbook</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="editorial"><div class="fashion-img-wrap" onclick="openLightbox('C_resultado.webp', '02 / Editorial — Natural Light')"><img src="C_resultado.webp" loading="lazy" alt="Joana Mendoza 02"></div><div class="card-meta"><span>02 / Editorial</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="campaigns"><div class="fashion-img-wrap" onclick="openLightbox('D_resultado.webp', '03 / Campaigns — Beauty &amp; Jewelry')"><img src="D_resultado.webp" loading="lazy" alt="Joana Mendoza 03"></div><div class="card-meta"><span>03 / Campaigns</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="runway"><div class="fashion-img-wrap" onclick="openLightbox('E_resultado.webp', '04 / Runway — Fall / Winter Season')"><img src="E_resultado.webp" loading="lazy" alt="Joana Mendoza 04"></div><div class="card-meta"><span>04 / Runway</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="lookbook"><div class="fashion-img-wrap" onclick="openLightbox('F_resultado.webp', '05 / Lookbook — Studio Tailoring')"><img src="F_resultado.webp" loading="lazy" alt="Joana Mendoza 05"></div><div class="card-meta"><span>05 / Lookbook</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="editorial"><div class="fashion-img-wrap" onclick="openLightbox('G_resultado.webp', '06 / Editorial — Special Edition')"><img src="G_resultado.webp" loading="lazy" alt="Joana Mendoza 06"></div><div class="card-meta"><span>06 / Editorial</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="campaigns"><div class="fashion-img-wrap" onclick="openLightbox('H_resultado.webp', '07 / Campaigns — Miami Resort')"><img src="H_resultado.webp" loading="lazy" alt="Joana Mendoza 07"></div><div class="card-meta"><span>07 / Campaigns</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="runway"><div class="fashion-img-wrap" onclick="openLightbox('I_resultado.webp', '08 / Runway — Toronto &amp; Bogotá')"><img src="I_resultado.webp" loading="lazy" alt="Joana Mendoza 08"></div><div class="card-meta"><span>08 / Runway</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="lookbook"><div class="fashion-img-wrap" onclick="openLightbox('J_resultado.webp', '09 / Lookbook — Evening Silhouette')"><img src="J_resultado.webp" loading="lazy" alt="Joana Mendoza 09"></div><div class="card-meta"><span>09 / Lookbook</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="editorial"><div class="fashion-img-wrap" onclick="openLightbox('K_resultado.webp', '10 / Editorial — Textures Series')"><img src="K_resultado.webp" loading="lazy" alt="Joana Mendoza 10"></div><div class="card-meta"><span>10 / Editorial</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="campaigns"><div class="fashion-img-wrap" onclick="openLightbox('L_resultado.webp', '11 / Campaigns — Capsule Collection')"><img src="L_resultado.webp" loading="lazy" alt="Joana Mendoza 11"></div><div class="card-meta"><span>11 / Campaigns</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="runway"><div class="fashion-img-wrap" onclick="openLightbox('M_resultado.webp', '12 / Runway — Gala Finale')"><img src="M_resultado.webp" loading="lazy" alt="Joana Mendoza 12"></div><div class="card-meta"><span>12 / Runway</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="lookbook"><div class="fashion-img-wrap" onclick="openLightbox('N_resultado.webp', '13 / Lookbook — Atelier Studio')"><img src="N_resultado.webp" loading="lazy" alt="Joana Mendoza 13"></div><div class="card-meta"><span>13 / Lookbook</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="editorial"><div class="fashion-img-wrap" onclick="openLightbox('O_resultado.webp', '14 / Editorial — Light &amp; Shadow')"><img src="O_resultado.webp" loading="lazy" alt="Joana Mendoza 14"></div><div class="card-meta"><span>14 / Editorial</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="campaigns"><div class="fashion-img-wrap" onclick="openLightbox('Q_resultado.webp', '15 / Campaigns — Autumn North America')"><img src="Q_resultado.webp" loading="lazy" alt="Joana Mendoza 15"></div><div class="card-meta"><span>15 / Campaigns</span><span class="gold">View Color</span></div></article>
-                <article class="gallery-item" data-category="editorial"><div class="fashion-img-wrap" onclick="openLightbox('R_resultado.webp', '16 / Editorial — Classic Portrait')"><img src="R_resultado.webp" loading="lazy" alt="Joana Mendoza 16"></div><div class="card-meta"><span>16 / Editorial</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="lookbook"><div class="fashion-img-wrap" data-lightbox-src="B_resultado.webp" data-lightbox-caption="01 / Lookbook — Private Collection"><img src="B_resultado.webp" loading="lazy" alt="Joana Mendoza 01"></div><div class="card-meta"><span>01 / Lookbook</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="editorial"><div class="fashion-img-wrap" data-lightbox-src="C_resultado.webp" data-lightbox-caption="02 / Editorial — Natural Light"><img src="C_resultado.webp" loading="lazy" alt="Joana Mendoza 02"></div><div class="card-meta"><span>02 / Editorial</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="campaigns"><div class="fashion-img-wrap" data-lightbox-src="D_resultado.webp" data-lightbox-caption="03 / Campaigns — Beauty &amp; Jewelry"><img src="D_resultado.webp" loading="lazy" alt="Joana Mendoza 03"></div><div class="card-meta"><span>03 / Campaigns</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="runway"><div class="fashion-img-wrap" data-lightbox-src="E_resultado.webp" data-lightbox-caption="04 / Runway — Fall / Winter Season"><img src="E_resultado.webp" loading="lazy" alt="Joana Mendoza 04"></div><div class="card-meta"><span>04 / Runway</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="lookbook"><div class="fashion-img-wrap" data-lightbox-src="F_resultado.webp" data-lightbox-caption="05 / Lookbook — Studio Tailoring"><img src="F_resultado.webp" loading="lazy" alt="Joana Mendoza 05"></div><div class="card-meta"><span>05 / Lookbook</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="editorial"><div class="fashion-img-wrap" data-lightbox-src="G_resultado.webp" data-lightbox-caption="06 / Editorial — Special Edition"><img src="G_resultado.webp" loading="lazy" alt="Joana Mendoza 06"></div><div class="card-meta"><span>06 / Editorial</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="campaigns"><div class="fashion-img-wrap" data-lightbox-src="H_resultado.webp" data-lightbox-caption="07 / Campaigns — Miami Resort"><img src="H_resultado.webp" loading="lazy" alt="Joana Mendoza 07"></div><div class="card-meta"><span>07 / Campaigns</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="runway"><div class="fashion-img-wrap" data-lightbox-src="I_resultado.webp" data-lightbox-caption="08 / Runway — Toronto &amp; Bogotá"><img src="I_resultado.webp" loading="lazy" alt="Joana Mendoza 08"></div><div class="card-meta"><span>08 / Runway</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="lookbook"><div class="fashion-img-wrap" data-lightbox-src="J_resultado.webp" data-lightbox-caption="09 / Lookbook — Evening Silhouette"><img src="J_resultado.webp" loading="lazy" alt="Joana Mendoza 09"></div><div class="card-meta"><span>09 / Lookbook</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="editorial"><div class="fashion-img-wrap" data-lightbox-src="K_resultado.webp" data-lightbox-caption="10 / Editorial — Textures Series"><img src="K_resultado.webp" loading="lazy" alt="Joana Mendoza 10"></div><div class="card-meta"><span>10 / Editorial</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="campaigns"><div class="fashion-img-wrap" data-lightbox-src="L_resultado.webp" data-lightbox-caption="11 / Campaigns — Capsule Collection"><img src="L_resultado.webp" loading="lazy" alt="Joana Mendoza 11"></div><div class="card-meta"><span>11 / Campaigns</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="runway"><div class="fashion-img-wrap" data-lightbox-src="M_resultado.webp" data-lightbox-caption="12 / Runway — Gala Finale"><img src="M_resultado.webp" loading="lazy" alt="Joana Mendoza 12"></div><div class="card-meta"><span>12 / Runway</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="lookbook"><div class="fashion-img-wrap" data-lightbox-src="N_resultado.webp" data-lightbox-caption="13 / Lookbook — Atelier Studio"><img src="N_resultado.webp" loading="lazy" alt="Joana Mendoza 13"></div><div class="card-meta"><span>13 / Lookbook</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="editorial"><div class="fashion-img-wrap" data-lightbox-src="O_resultado.webp" data-lightbox-caption="14 / Editorial — Light &amp; Shadow"><img src="O_resultado.webp" loading="lazy" alt="Joana Mendoza 14"></div><div class="card-meta"><span>14 / Editorial</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="campaigns"><div class="fashion-img-wrap" data-lightbox-src="Q_resultado.webp" data-lightbox-caption="15 / Campaigns — Autumn North America"><img src="Q_resultado.webp" loading="lazy" alt="Joana Mendoza 15"></div><div class="card-meta"><span>15 / Campaigns</span><span class="gold">View Color</span></div></article>
+                <article class="gallery-item" data-category="editorial"><div class="fashion-img-wrap" data-lightbox-src="R_resultado.webp" data-lightbox-caption="16 / Editorial — Classic Portrait"><img src="R_resultado.webp" loading="lazy" alt="Joana Mendoza 16"></div><div class="card-meta"><span>16 / Editorial</span><span class="gold">View Color</span></div></article>
             </div>
         </div>
     </section>
@@ -640,10 +670,10 @@
 
             <div id="comp-card-printable" class="comp-grid">
                 <div class="digitals-grid">
-                    <div><div class="fashion-img-wrap" onclick="openLightbox('1 A_resultado.webp', 'Digital 01 — Headshot')"><img src="1 A_resultado.webp" loading="lazy" alt="Digital 01"></div><p class="card-meta"><span>01 / Headshot</span></p></div>
-                    <div><div class="fashion-img-wrap" onclick="openLightbox('1 B_resultado.webp', 'Digital 02 — Natural')"><img src="1 B_resultado.webp" loading="lazy" alt="Digital 02"></div><p class="card-meta"><span>02 / Natural</span></p></div>
-                    <div><div class="fashion-img-wrap" onclick="openLightbox('1 C_resultado.webp', 'Digital 03 — Studio Noir')"><img src="1 C_resultado.webp" loading="lazy" alt="Digital 03"></div><p class="card-meta"><span>03 / Studio Noir</span></p></div>
-                    <div><div class="fashion-img-wrap" onclick="openLightbox('1 D_resultado.webp', 'Digital 04 — Editorial')"><img src="1 D_resultado.webp" loading="lazy" alt="Digital 04"></div><p class="card-meta"><span>04 / Editorial</span></p></div>
+                    <div><div class="fashion-img-wrap" data-lightbox-src="1 A_resultado.webp" data-lightbox-caption="Digital 01 — Headshot"><img src="1 A_resultado.webp" loading="lazy" alt="Digital 01"></div><p class="card-meta"><span>01 / Headshot</span></p></div>
+                    <div><div class="fashion-img-wrap" data-lightbox-src="1 B_resultado.webp" data-lightbox-caption="Digital 02 — Natural"><img src="1 B_resultado.webp" loading="lazy" alt="Digital 02"></div><p class="card-meta"><span>02 / Natural</span></p></div>
+                    <div><div class="fashion-img-wrap" data-lightbox-src="1 C_resultado.webp" data-lightbox-caption="Digital 03 — Studio Noir"><img src="1 C_resultado.webp" loading="lazy" alt="Digital 03"></div><p class="card-meta"><span>03 / Studio Noir</span></p></div>
+                    <div><div class="fashion-img-wrap" data-lightbox-src="1 D_resultado.webp" data-lightbox-caption="Digital 04 — Editorial"><img src="1 D_resultado.webp" loading="lazy" alt="Digital 04"></div><p class="card-meta"><span>04 / Editorial</span></p></div>
                 </div>
 
                 <div class="stats-box">
@@ -771,7 +801,10 @@
     </footer>
 
     <div id="lightbox" onclick="closeLightbox()">
+        <div id="lightbox-counter">1 / 21</div>
         <button id="lightbox-close" onclick="closeLightbox()" aria-label="Close image">Close ✕</button>
+        <button id="lightbox-prev" class="lightbox-nav" onclick="event.stopPropagation(); navigateLightbox(-1)" aria-label="Previous photo">‹</button>
+        <button id="lightbox-next" class="lightbox-nav" onclick="event.stopPropagation(); navigateLightbox(1)" aria-label="Next photo">›</button>
         <div onclick="event.stopPropagation()" style="display:flex;flex-direction:column;align-items:center;">
             <img id="lightbox-img" src="" alt="Enlarged Editorial View">
             <p id="lightbox-caption"></p>
@@ -800,14 +833,61 @@
         var lightbox = document.getElementById('lightbox');
         var lightboxImg = document.getElementById('lightbox-img');
         var lightboxCaption = document.getElementById('lightbox-caption');
+        var lightboxCounter = document.getElementById('lightbox-counter');
+        var activeSlides = [];
+        var currentIndex = 0;
 
-        function openLightbox(src, caption) {
+        var allCards = document.querySelectorAll('.fashion-img-wrap[data-lightbox-src]');
+        for (var k = 0; k < allCards.length; k++) {
+            (function(card) {
+                card.addEventListener('click', function() {
+                    openLightboxFromCard(card);
+                });
+            })(allCards[k]);
+        }
+
+        function getVisibleCards() {
+            var list = [];
+            for (var i = 0; i < allCards.length; i++) {
+                var parentArticle = allCards[i].closest('.gallery-item');
+                if (!parentArticle || parentArticle.style.display !== 'none') {
+                    list.push(allCards[i]);
+                }
+            }
+            return list;
+        }
+
+        function showSlide(index) {
+            if (!activeSlides.length) return;
+            if (index < 0) index = activeSlides.length - 1;
+            if (index >= activeSlides.length) index = 0;
+            currentIndex = index;
+
+            var card = activeSlides[currentIndex];
+            var src = card.getAttribute('data-lightbox-src');
+            var caption = card.getAttribute('data-lightbox-caption') || '';
+
             lightbox.classList.remove('color-reveal');
             lightboxImg.src = src;
             lightboxCaption.textContent = caption;
+            lightboxCounter.textContent = (currentIndex + 1) + ' / ' + activeSlides.length;
+
+            setTimeout(function() {
+                lightbox.classList.add('color-reveal');
+            }, 80);
+        }
+
+        function openLightboxFromCard(clickedCard) {
+            activeSlides = getVisibleCards();
+            var idx = activeSlides.indexOf(clickedCard);
+            if (idx === -1) idx = 0;
             lightbox.classList.add('open');
             document.body.style.overflow = 'hidden';
-            setTimeout(function() { lightbox.classList.add('color-reveal'); }, 80);
+            showSlide(idx);
+        }
+
+        function navigateLightbox(step) {
+            showSlide(currentIndex + step);
         }
 
         function closeLightbox() {
@@ -815,7 +895,24 @@
             document.body.style.overflow = '';
         }
 
-        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        document.addEventListener('keydown', function(e) {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') navigateLightbox(1);
+            if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        });
+
+        var touchStartX = 0;
+        lightbox.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        lightbox.addEventListener('touchend', function(e) {
+            var diff = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diff) > 45) {
+                navigateLightbox(diff < 0 ? 1 : -1);
+            }
+        }, { passive: true });
+
         function handleBookingSubmit(e) {
             e.preventDefault();
             document.getElementById('booking-success').style.display = 'block';
