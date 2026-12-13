@@ -126,7 +126,8 @@
         }
 
         /* =========================================================
-           HERO VOGUE / HARPER'S BAZAAR — 1 C_resultado.webp LIMPIO
+           HERO VOGUE / HARPER'S BAZAAR — ENCUADRE PERFECTO (42% 24%)
+           DOS PUNTOS SUTILES EN CADA IRIS SIN TOCAR EL PUENTE DE LA NARIZ
         ========================================================== */
         .hero-vogue {
             position: relative;
@@ -152,24 +153,50 @@
             background: #050505;
         }
 
-        /* Sin máscara naranja en la frente: blanco y negro editorial puro y nítido */
-        .gaze-banner-wrap img {
+        .gaze-banner-wrap img.gaze-bw {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 36% 24%;
-            transform: scale(1.0);
-            filter: grayscale(100%) contrast(114%) brightness(95%);
+            object-position: 42% 24%;
+            transform: scale(1.02);
+            filter: grayscale(100%) contrast(114%) brightness(93%);
             transition:
                 transform 2.2s cubic-bezier(0.16, 1, 0.3, 1),
                 filter 1.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .gaze-banner-wrap:hover img {
-            transform: scale(1.05);
-            filter: grayscale(0%) saturate(112%) contrast(106%) brightness(98%);
+        /* Dos círculos pequeños y ultra suaves solo sobre cada iris, dejando el puente de la nariz 100% en blanco y negro */
+        .gaze-banner-wrap img.gaze-eyes-color {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 42% 24%;
+            transform: scale(1.02);
+            filter: saturate(92%) contrast(105%) brightness(96%);
+            opacity: 0.58;
+            -webkit-mask-image:
+                radial-gradient(circle 42px at 41.2% 52%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%),
+                radial-gradient(circle 42px at 56.5% 51%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%);
+            mask-image:
+                radial-gradient(circle 42px at 41.2% 52%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%),
+                radial-gradient(circle 42px at 56.5% 51%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0) 100%);
+            transition:
+                transform 2.2s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 1.5s ease;
+        }
+
+        .gaze-banner-wrap:hover img.gaze-bw {
+            transform: scale(1.06);
+            filter: grayscale(45%) contrast(108%) brightness(97%);
+        }
+
+        .gaze-banner-wrap:hover img.gaze-eyes-color {
+            transform: scale(1.06);
+            opacity: 0.85;
         }
 
         .gaze-vignette {
@@ -672,7 +699,8 @@
     <section id="inicio" class="hero-vogue">
         <div class="gaze-banner-wrap lightbox-trigger" data-lightbox-src="1 C_resultado.webp" data-lightbox-caption="Joana Mendoza — Editorial Cover Portrait">
             <span class="gaze-hint">Click to reveal full portrait in color</span>
-            <img src="1 C_resultado.webp" alt="Joana Mendoza Gaze Editorial">
+            <img class="gaze-bw" src="1 C_resultado.webp" alt="Joana Mendoza Gaze Editorial">
+            <img class="gaze-eyes-color" src="1 C_resultado.webp" alt="" aria-hidden="true">
             <div class="gaze-vignette"></div>
         </div>
 
