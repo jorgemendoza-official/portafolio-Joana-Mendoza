@@ -126,7 +126,7 @@
         }
 
         /* =========================================================
-           HERO VOGUE / HARPER'S BAZAAR — FOTO 1 C_resultado.webp
+           HERO VOGUE / HARPER'S BAZAAR — 1 C_resultado.webp LIMPIO
         ========================================================== */
         .hero-vogue {
             position: relative;
@@ -152,47 +152,24 @@
             background: #050505;
         }
 
-        /* Capa base en blanco y negro editorial usando 1 C_resultado.webp */
-        .gaze-banner-wrap img.gaze-bw {
+        /* Sin máscara naranja en la frente: blanco y negro editorial puro y nítido */
+        .gaze-banner-wrap img {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 42% 24%;
-            transform: scale(1.02);
-            filter: grayscale(100%) contrast(114%) brightness(93%);
+            object-position: 36% 24%;
+            transform: scale(1.0);
+            filter: grayscale(100%) contrast(114%) brightness(95%);
             transition:
                 transform 2.2s cubic-bezier(0.16, 1, 0.3, 1),
                 filter 1.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* Capa de color selectivo ajustada exactamente sobre sus ojos */
-        .gaze-banner-wrap img.gaze-eyes-color {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: 42% 24%;
-            transform: scale(1.02);
-            filter: saturate(135%) contrast(106%) brightness(98%);
-            opacity: 0.9;
-            -webkit-mask-image: radial-gradient(ellipse 24% 16% at 42% 48%, rgba(0,0,0,1) 35%, rgba(0,0,0,0.45) 65%, rgba(0,0,0,0) 90%);
-            mask-image: radial-gradient(ellipse 24% 16% at 42% 48%, rgba(0,0,0,1) 35%, rgba(0,0,0,0.45) 65%, rgba(0,0,0,0) 90%);
-            transition:
-                transform 2.2s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 1.5s ease;
-        }
-
-        .gaze-banner-wrap:hover img.gaze-bw {
-            transform: scale(1.07);
-            filter: grayscale(40%) contrast(108%) brightness(97%);
-        }
-
-        .gaze-banner-wrap:hover img.gaze-eyes-color {
-            transform: scale(1.07);
-            opacity: 1;
+        .gaze-banner-wrap:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%) saturate(112%) contrast(106%) brightness(98%);
         }
 
         .gaze-vignette {
@@ -695,8 +672,7 @@
     <section id="inicio" class="hero-vogue">
         <div class="gaze-banner-wrap lightbox-trigger" data-lightbox-src="1 C_resultado.webp" data-lightbox-caption="Joana Mendoza — Editorial Cover Portrait">
             <span class="gaze-hint">Click to reveal full portrait in color</span>
-            <img class="gaze-bw" src="1 C_resultado.webp" alt="Joana Mendoza Gaze Editorial">
-            <img class="gaze-eyes-color" src="1 C_resultado.webp" alt="" aria-hidden="true">
+            <img src="1 C_resultado.webp" alt="Joana Mendoza Gaze Editorial">
             <div class="gaze-vignette"></div>
         </div>
 
