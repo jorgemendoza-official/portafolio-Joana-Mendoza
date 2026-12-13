@@ -126,7 +126,7 @@
         }
 
         /* =========================================================
-           HERO VOGUE / HARPER'S BAZAAR — MIRADA CON COLOR SELECTIVO NATURAL
+           HERO VOGUE / HARPER'S BAZAAR — RECORTE EXACTO DE CEJAS Y OJOS VERDES
         ========================================================== */
         .hero-vogue {
             position: relative;
@@ -152,14 +152,13 @@
             background: #050505;
         }
 
-        /* Capa base en blanco y negro editorial */
         .gaze-banner-wrap img.gaze-bw {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 46% 14%;
+            object-position: 46% 32%;
             transform: scale(1.02);
             filter: grayscale(100%) contrast(114%) brightness(93%);
             transition:
@@ -167,21 +166,18 @@
                 filter 1.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* Capa de color selectivo suave enfocada únicamente en el iris y zona de los ojos */
         .gaze-banner-wrap img.gaze-eyes-color {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 46% 14%;
+            object-position: 46% 32%;
             transform: scale(1.02);
-            /* Realce sutil y orgánico del verde natural sin saturación artificial */
-            filter: saturate(128%) contrast(106%) brightness(98%);
-            opacity: 0.78;
-            /* Máscara elíptica difuminada centrada en la franja de los ojos */
-            -webkit-mask-image: radial-gradient(ellipse 30% 24% at 47% 49%, rgba(0,0,0,1) 25%, rgba(0,0,0,0.45) 58%, rgba(0,0,0,0) 85%);
-            mask-image: radial-gradient(ellipse 30% 24% at 47% 49%, rgba(0,0,0,1) 25%, rgba(0,0,0,0.45) 58%, rgba(0,0,0,0) 85%);
+            filter: saturate(135%) contrast(106%) brightness(98%);
+            opacity: 0.85;
+            -webkit-mask-image: radial-gradient(ellipse 32% 24% at 46% 48%, rgba(0,0,0,1) 30%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0) 85%);
+            mask-image: radial-gradient(ellipse 32% 24% at 46% 48%, rgba(0,0,0,1) 30%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0) 85%);
             transition:
                 transform 2.2s cubic-bezier(0.16, 1, 0.3, 1),
                 opacity 1.5s ease;
@@ -194,7 +190,7 @@
 
         .gaze-banner-wrap:hover img.gaze-eyes-color {
             transform: scale(1.07);
-            opacity: 0.95;
+            opacity: 1;
         }
 
         .gaze-vignette {
