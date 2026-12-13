@@ -126,7 +126,7 @@
         }
 
         /* =========================================================
-           HERO VOGUE / HARPER'S BAZAAR — MIRADA CENTRADA
+           HERO VOGUE / HARPER'S BAZAAR — MIRADA CON COLOR SELECTIVO NATURAL
         ========================================================== */
         .hero-vogue {
             position: relative;
@@ -142,9 +142,9 @@
         .gaze-banner-wrap {
             position: relative;
             width: 100%;
-            height: 54vh;
-            min-height: 340px;
-            max-height: 560px;
+            height: 56vh;
+            min-height: 360px;
+            max-height: 580px;
             overflow: hidden;
             cursor: pointer;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -152,22 +152,49 @@
             background: #050505;
         }
 
-        .gaze-banner-wrap img {
+        /* Capa base en blanco y negro editorial */
+        .gaze-banner-wrap img.gaze-bw {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            /* Ajuste exacto: baja el encuadre para centrar cejas y ojos en medio del banner */
-            object-position: 47% 23%;
-            transform: scale(1.28);
-            filter: grayscale(100%) contrast(116%) brightness(92%);
+            object-position: 46% 14%;
+            transform: scale(1.02);
+            filter: grayscale(100%) contrast(114%) brightness(93%);
             transition:
                 transform 2.2s cubic-bezier(0.16, 1, 0.3, 1),
                 filter 1.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .gaze-banner-wrap:hover img {
-            transform: scale(1.34);
-            filter: grayscale(35%) contrast(108%) brightness(98%);
+        /* Capa de color selectivo suave enfocada únicamente en el iris y zona de los ojos */
+        .gaze-banner-wrap img.gaze-eyes-color {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 46% 14%;
+            transform: scale(1.02);
+            /* Realce sutil y orgánico del verde natural sin saturación artificial */
+            filter: saturate(128%) contrast(106%) brightness(98%);
+            opacity: 0.78;
+            /* Máscara elíptica difuminada centrada en la franja de los ojos */
+            -webkit-mask-image: radial-gradient(ellipse 30% 24% at 47% 49%, rgba(0,0,0,1) 25%, rgba(0,0,0,0.45) 58%, rgba(0,0,0,0) 85%);
+            mask-image: radial-gradient(ellipse 30% 24% at 47% 49%, rgba(0,0,0,1) 25%, rgba(0,0,0,0.45) 58%, rgba(0,0,0,0) 85%);
+            transition:
+                transform 2.2s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 1.5s ease;
+        }
+
+        .gaze-banner-wrap:hover img.gaze-bw {
+            transform: scale(1.07);
+            filter: grayscale(40%) contrast(108%) brightness(97%);
+        }
+
+        .gaze-banner-wrap:hover img.gaze-eyes-color {
+            transform: scale(1.07);
+            opacity: 0.95;
         }
 
         .gaze-vignette {
@@ -175,7 +202,7 @@
             inset: 0;
             pointer-events: none;
             background:
-                linear-gradient(to bottom, rgba(8,8,8,0.72) 0%, rgba(8,8,8,0.04) 26%, rgba(8,8,8,0.10) 70%, rgba(8,8,8,0.96) 100%),
+                linear-gradient(to bottom, rgba(8,8,8,0.65) 0%, rgba(8,8,8,0.02) 24%, rgba(8,8,8,0.08) 72%, rgba(8,8,8,0.96) 100%),
                 linear-gradient(to right, rgba(8,8,8,0.88) 0%, rgba(8,8,8,0) 18%, rgba(8,8,8,0) 82%, rgba(8,8,8,0.88) 100%);
         }
 
@@ -670,7 +697,8 @@
     <section id="inicio" class="hero-vogue">
         <div class="gaze-banner-wrap lightbox-trigger" data-lightbox-src="1 A_resultado.webp" data-lightbox-caption="Joana Mendoza — Editorial Cover Portrait">
             <span class="gaze-hint">Click to reveal full portrait in color</span>
-            <img src="1 A_resultado.webp" alt="Joana Mendoza Gaze Editorial">
+            <img class="gaze-bw" src="1 A_resultado.webp" alt="Joana Mendoza Gaze Editorial">
+            <img class="gaze-eyes-color" src="1 A_resultado.webp" alt="" aria-hidden="true">
             <div class="gaze-vignette"></div>
         </div>
 
@@ -761,7 +789,7 @@
                         <dt>Hips</dt><dd>89 cm / 35"</dd>
                         <dt>Dress</dt><dd>34 EU / 4 US / 6 UK</dd>
                         <dt>Shoes</dt><dd>40 EU / 9 US / 7 UK</dd>
-                        <dt>Eyes</dt><dd>Hazel / Amber</dd>
+                        <dt>Eyes</dt><dd>Green</dd>
                         <dt>Hair</dt><dd>Golden Blonde</dd>
                     </dl>
                     <div class="stats-foot">
