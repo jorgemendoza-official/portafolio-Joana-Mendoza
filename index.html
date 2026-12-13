@@ -126,7 +126,7 @@
         }
 
         /* =========================================================
-           HERO VOGUE / HARPER'S BAZAAR — RECORTE EXACTO DE CEJAS Y OJOS VERDES
+           HERO VOGUE / HARPER'S BAZAAR — FOTO 1 C_resultado.webp
         ========================================================== */
         .hero-vogue {
             position: relative;
@@ -152,13 +152,14 @@
             background: #050505;
         }
 
+        /* Capa base en blanco y negro editorial usando 1 C_resultado.webp */
         .gaze-banner-wrap img.gaze-bw {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 46% 32%;
+            object-position: 42% 24%;
             transform: scale(1.02);
             filter: grayscale(100%) contrast(114%) brightness(93%);
             transition:
@@ -166,18 +167,19 @@
                 filter 1.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
+        /* Capa de color selectivo ajustada exactamente sobre sus ojos */
         .gaze-banner-wrap img.gaze-eyes-color {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 46% 32%;
+            object-position: 42% 24%;
             transform: scale(1.02);
             filter: saturate(135%) contrast(106%) brightness(98%);
-            opacity: 0.85;
-            -webkit-mask-image: radial-gradient(ellipse 32% 24% at 46% 48%, rgba(0,0,0,1) 30%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0) 85%);
-            mask-image: radial-gradient(ellipse 32% 24% at 46% 48%, rgba(0,0,0,1) 30%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0) 85%);
+            opacity: 0.9;
+            -webkit-mask-image: radial-gradient(ellipse 24% 16% at 42% 48%, rgba(0,0,0,1) 35%, rgba(0,0,0,0.45) 65%, rgba(0,0,0,0) 90%);
+            mask-image: radial-gradient(ellipse 24% 16% at 42% 48%, rgba(0,0,0,1) 35%, rgba(0,0,0,0.45) 65%, rgba(0,0,0,0) 90%);
             transition:
                 transform 2.2s cubic-bezier(0.16, 1, 0.3, 1),
                 opacity 1.5s ease;
@@ -691,10 +693,10 @@
     </div>
 
     <section id="inicio" class="hero-vogue">
-        <div class="gaze-banner-wrap lightbox-trigger" data-lightbox-src="1 A_resultado.webp" data-lightbox-caption="Joana Mendoza — Editorial Cover Portrait">
+        <div class="gaze-banner-wrap lightbox-trigger" data-lightbox-src="1 C_resultado.webp" data-lightbox-caption="Joana Mendoza — Editorial Cover Portrait">
             <span class="gaze-hint">Click to reveal full portrait in color</span>
-            <img class="gaze-bw" src="1 A_resultado.webp" alt="Joana Mendoza Gaze Editorial">
-            <img class="gaze-eyes-color" src="1 A_resultado.webp" alt="" aria-hidden="true">
+            <img class="gaze-bw" src="1 C_resultado.webp" alt="Joana Mendoza Gaze Editorial">
+            <img class="gaze-eyes-color" src="1 C_resultado.webp" alt="" aria-hidden="true">
             <div class="gaze-vignette"></div>
         </div>
 
